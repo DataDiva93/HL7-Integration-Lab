@@ -1,0 +1,25 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+
+# Env / secrets
+.env
+
+# OS / IDE
+.DS_Store
+.vscode/
+.idea/
+
+# Generated HL7 + runtime artifacts
+data/sample_messages/
+data/archive/
+data/deadletter/
+data/replay_log.jsonl
+
+# Docker volumes (if any)
+*.log

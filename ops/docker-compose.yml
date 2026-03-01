@@ -1,0 +1,11 @@
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: hl7
+      POSTGRES_PASSWORD: hl7
+      POSTGRES_DB: hl7lab
+    ports:
+      - "15432:5432"
+    volumes:
+      - ../services/db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
