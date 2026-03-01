@@ -14,7 +14,30 @@ PG_DB = os.getenv("PG_DB", "hl7lab")
 PG_USER = os.getenv("PG_USER", "hl7")
 PG_PASSWORD = os.getenv("PG_PASSWORD", "hl7")
 
-app = FastAPI(title="HL7 Receiver API", version="1.0.0")
+from fastapi import FastAPI, HTTPException
+from fastapi.responses import HTMLResponse
+
+app = FastAPI(title="HL7 Receiver API", version="1.0.0", redoc_url=None)
+
+REDOC_HTML = """
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>HL7 Receiver API - ReDoc</title>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>body { margin: 0; padding: 0; }</style>
+  </head>
+  <body>
+    <redoc spec-url="/openapi.json"></redoc>
+    <script src="https://cdn.jsdelivr.net/npm/redoc@2/bundles/redoc.standalone.js"></script>
+  </body>
+</html>
+"""
+
+@app.get("/redoc", include_in_schema=False)
+def redoc():
+    return HTMLResponse(REDOC_HTML)
 
 class IngestPayload(BaseModel):
     msg_type: str
